@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>fawakihAI — انضم إلينا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', system-ui, sans-serif;
+    background: #0a0e17; color: #f3f4f6;
+    min-height: 100vh; overflow-x: hidden;
+    line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .bg-layer { position: fixed; inset: 0; z-index: -2;
+    background: radial-gradient(ellipse at top, #131c2e 0%, #0a0e17 55%); }
+  .bg-blobs { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bg-blobs::before, .bg-blobs::after {
+    content: ''; position: absolute; border-radius: 50%;
+    filter: blur(110px); opacity: .35;
+  }
+  .bg-blobs::before {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, #ff7a18 0%, transparent 70%);
+    top: -140px; right: -120px;
+    animation: floatA 22s ease-in-out infinite;
+  }
+  .bg-blobs::after {
+    width: 620px; height: 620px;
+    background: radial-gradient(circle, #10b981 0%, transparent 70%);
+    bottom: -200px; left: -160px;
+    animation: floatB 28s ease-in-out infinite;
+  }
+  @keyframes floatA {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(-60px, 80px) scale(1.15); }
+  }
+  @keyframes floatB {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(80px, -60px) scale(1.1); }
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1; }
+  .hidden { display: none !important; }
+
+  /* ===== الهيدر ===== */
+  header {
+    padding: 18px 0; position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(20px);
+    background: rgba(10,14,23,.72);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 800; letter-spacing: -.3px; }
+  .logo-svg {
+    width: 46px; height: 46px; display: block;
+    filter: drop-shadow(0 6px 18px rgba(255,77,141,.4));
+    transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .logo:hover .logo-svg { transform: rotate(-8deg) scale(1.06); }
+  .logo small { color: #94a3b8; font-weight: 500; font-size: .75rem; display: block; }
+
+  /* ===== الهيرو ===== */
+  .hero { text-align: center; padding: 60px 0 30px; }
+  .badge-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 100px;
+    background: rgba(255,122,24,.1);
+    border: 1px solid rgba(255,122,24,.3);
+    color: #ffb37a; font-size: .85rem; font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .badge-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #ff7a18; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.3;} }
+
+  .hero h1 {
+    font-size: clamp(1.9rem, 5vw, 3.4rem);
+    font-weight: 900; line-height: 1.15; margin-bottom: 18px;
+    letter-spacing: -.5px;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #ff9a3c 0%, #ff4d8d 50%, #10b981 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: #94a3b8; font-size: 1.05rem; max-width: 620px; margin: 0 auto 12px; }
+
+  /* ===== بطاقات الأدوار ===== */
+  .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 20px; margin: 45px 0 55px; }
+  .role-card {
+    position: relative; overflow: hidden;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 22px; padding: 30px 26px;
+    transition: .35s;
+  }
+  .role-card:hover { transform: translateY(-5px); background: rgba(255,255,255,.06); border-color: rgba(255,122,24,.3); }
+  .role-icon {
+    width: 60px; height: 60px; border-radius: 16px;
+    display: grid; place-items: center; font-size: 1.8rem;
+    margin-bottom: 18px;
+  }
+  .role-icon.mkt { background: linear-gradient(135deg, rgba(255,122,24,.2), rgba(255,77,141,.2)); border: 1px solid rgba(255,122,24,.3); }
+  .role-icon.pay { background: linear-gradient(135deg, rgba(16,185,129,.2), rgba(20,184,166,.2)); border: 1px solid rgba(16,185,129,.3); }
+  .role-card h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 14px; }
+  .role-card ul { list-style: none; display: grid; gap: 10px; }
+  .role-card li { display: flex; gap: 10px; color: #cbd5e1; font-size: .93rem; }
+  .role-card li::before { content: '✓'; color: #10b981; font-weight: 900; flex-shrink: 0; }
+  .role-card .highlight { color: #ffb37a; font-weight: 700; }
+
+  /* ===== الفورم ===== */
+  .form-section { padding: 10px 0 70px; }
+  .form-head { text-align: center; margin-bottom: 32px; }
+  .form-head h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 800; margin-bottom: 10px; }
+  .form-head p { color: #94a3b8; font-size: .98rem; }
+
+  .form-card {
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 26px; padding: 36px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; margin-bottom: 8px; font-weight: 600; font-size: .93rem; color: #e2e8f0; }
+  .form-group .req { color: #ff4d8d; }
+  .form-group .hint { display: block; color: #64748b; font-size: .78rem; margin-top: 6px; font-weight: 400; }
+  .form-group .hint.ok { color: #10b981; }
+  .form-group .hint.err { color: #ef4444; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 13px 16px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px; color: #f3f4f6;
+    font-family: inherit; font-size: .97rem;
+    transition: .2s;
+  }
+  .form-group select { appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: left 14px center; padding-left: 40px;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: #ff7a18;
+    background: rgba(255,122,24,.05);
+    box-shadow: 0 0 0 3px rgba(255,122,24,.15);
+  }
+  .form-group select option { background: #0f1420; color: #f3f4f6; }
+  .form-group input::placeholder { color: #64748b; }
+  .form-group input.valid { border-color: #10b981 !important; background: rgba(16,185,129,.06) !important; }
+  .form-group input.invalid { border-color: #ef4444 !important; background: rgba(239,68,68,.06) !important; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .role-selector { grid-template-columns: 1fr; } }
+  .role-option input { display: none; }
+  .role-option label {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 18px 16px; border-radius: 14px;
+    background: rgba(255,255,255,.04);
+    border: 2px solid rgba(255,255,255,.1);
+    cursor: pointer; transition: .25s;
+    margin-bottom: 0;
+  }
+  .role-option label strong { font-size: 1rem; color: #f3f4f6; }
+  .role-option label span { font-size: .82rem; color: #94a3b8; font-weight: 400; }
+  .role-option input:checked + label {
+    border-color: #ff7a18;
+    background: linear-gradient(135deg, rgba(255,122,24,.15), rgba(255,77,141,.08));
+    box-shadow: 0 0 0 3px rgba(255,122,24,.12);
+  }
+
+  .checkbox-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 22px; }
+  .checkbox-row input { width: 18px; height: 18px; accent-color: #ff7a18; margin-top: 3px; flex-shrink: 0; cursor: pointer; }
+  .checkbox-row label { font-size: .88rem; color: #cbd5e1; font-weight: 400; margin: 0; cursor: pointer; }
+
+  .btn {
+    padding: 14px 28px; border-radius: 12px;
+    border: none; cursor: pointer;
+    font-family: inherit; font-size: 1rem; font-weight: 700;
+    transition: .22s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    text-decoration: none;
+  }
+  .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, #ff7a18, #ff4d8d);
+    color: white; box-shadow: 0 10px 28px rgba(255,77,141,.28);
+  }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(255,77,141,.4); }
+  .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+  .btn-ghost {
+    background: rgba(255,255,255,.06); color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,.12);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn-wa {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: white; box-shadow: 0 10px 28px rgba(37,211,102,.3);
+  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(37,211,102,.45); }
+
+  .alert {
+    padding: 14px 18px; border-radius: 12px;
+    margin-bottom: 18px; font-size: .92rem;
+    display: flex; gap: 10px; align-items: flex-start;
+    animation: slideIn .35s ease;
+  }
+  .alert-error { background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.3); color: #fca5a5; }
+  @keyframes slideIn { from { opacity:0; transform: translateY(-8px);} to { opacity:1; transform: none; } }
+
+  /* ===== شاشة الحالة (ثابتة) ===== */
+  .status-screen {
+    text-align: center;
+    padding: 55px 30px 45px;
+    border-radius: 26px;
+    animation: scaleIn .5s cubic-bezier(.34,1.56,.64,1);
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .status-screen.pending {
+    background: linear-gradient(135deg, rgba(16,185,129,.14), rgba(5,150,105,.05));
+    border: 1.5px solid rgba(16,185,129,.45);
+    box-shadow: 0 20px 60px rgba(16,185,129,.18), inset 0 0 80px rgba(16,185,129,.05);
+  }
+  .status-screen.approved {
+    background: linear-gradient(135deg, rgba(16,185,129,.22), rgba(5,150,105,.1));
+    border: 1.5px solid rgba(16,185,129,.6);
+    box-shadow: 0 20px 60px rgba(16,185,129,.28), inset 0 0 80px rgba(16,185,129,.08);
+  }
+  .status-screen.rejected {
+    background: linear-gradient(135deg, rgba(239,68,68,.12), rgba(185,28,28,.05));
+    border: 1.5px solid rgba(239,68,68,.35);
+    box-shadow: 0 20px 60px rgba(239,68,68,.15);
+  }
+
+  .status-icon-big {
+    width: 100px; height: 100px; border-radius: 50%;
+    display: grid; place-items: center;
+    margin: 0 auto 24px; font-size: 2.9rem;
+    font-weight: 900;
+    animation: pulseSuccess 1.6s ease infinite alternate;
+  }
+  .status-screen.pending .status-icon-big,
+  .status-screen.approved .status-icon-big {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 15px 45px rgba(16,185,129,.55);
+    color: white;
+  }
+  .status-screen.rejected .status-icon-big {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    box-shadow: 0 15px 45px rgba(239,68,68,.5);
+    color: white;
+    animation: none;
+  }
+  @keyframes pulseSuccess {
+    from { box-shadow: 0 15px 40px rgba(16,185,129,.45); transform: scale(1); }
+    to   { box-shadow: 0 15px 65px rgba(16,185,129,.75); transform: scale(1.03); }
+  }
+  @keyframes scaleIn { from { opacity:0; transform: scale(.9);} to { opacity:1; transform: scale(1);} }
+
+  .status-screen h2 { font-size: 1.65rem; margin-bottom: 14px; font-weight: 800; }
+  .status-screen.pending h2,
+  .status-screen.approved h2 { color: #6ee7b7; }
+  .status-screen.rejected h2 { color: #fca5a5; }
+
+  .status-screen p { color: #cbd5e1; max-width: 520px; margin: 0 auto 22px; font-size: .97rem; line-height: 1.8; }
+
+  .status-meta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; border-radius: 100px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    font-size: .82rem; color: #94a3b8;
+    margin-bottom: 24px;
+  }
+  .status-meta strong { color: #f3f4f6; }
+
+  .status-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .status-actions .btn { padding: 12px 24px; font-size: .93rem; }
+
+  .status-footnote {
+    font-size: .82rem; color: #64748b;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  .status-footnote a { color: #94a3b8; text-decoration: underline; cursor: pointer; }
+  .status-footnote a:hover { color: #f3f4f6; }
+
+  .pulse-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: #10b981; margin-left: 6px;
+    animation: pulse 1.4s infinite;
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 24px; right: 24px;
+    max-width: 380px; margin: 0 auto;
+    padding: 14px 20px; border-radius: 12px;
+    background: #1e293b; color: #f3f4f6;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+    z-index: 1000; font-weight: 600; font-size: .9rem;
+    animation: toastIn .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes toastIn { from { opacity:0; transform: translateY(20px);} to { opacity:1; transform: none; } }
+  .toast.success { border-right: 4px solid #10b981; }
+  .toast.error { border-right: 4px solid #ef4444; }
+
+  footer {
+    text-align: center; padding: 30px 20px;
+    color: #64748b; font-size: .85rem;
+    border-top: 1px solid rgba(255,255,255,.05);
+  }
+  footer .heart { color: #ff4d8d; }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-blobs"></div>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo">
+      <!-- شعار F برسمة SVG برمجية -->
+      <svg class="logo-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-label="fawakihAI logo">
+        <defs>
+          <linearGradient id="fGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff9a3c"/>
+            <stop offset="52%" stop-color="#ff4d8d"/>
+            <stop offset="100%" stop-color="#10b981"/>
+          </linearGradient>
+          <linearGradient id="fShine" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.32)"/>
+            <stop offset="55%" stop-color="rgba(255,255,255,0.06)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="48" height="48" rx="14" fill="url(#fGrad)"/>
+        <rect x="0" y="0" width="48" height="48" rx="14" fill="url(#fShine)"/>
+        <path d="M16 11 H33 L33 16.5 L21.8 16.5 L21.8 22 H31 L31 27.2 H21.8 L21.8 37 H16 Z" fill="#ffffff"/>
+        <circle cx="35.5" cy="35.5" r="2.6" fill="#ffffff" opacity="0.92"/>
+      </svg>
+      <div>
+        fawakihAI
+        <small>منصة الذكاء الاصطناعي</small>
+      </div>
+    </div>
+    <!-- زر لوحة التحكم تمت إزالته -->
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="badge-pill">
+      <span class="dot"></span>
+      نستقبل طلبات جديدة الآن
+    </div>
+    <h1>انضم إلى فريق <span class="gradient-text">fawakihAI</span></h1>
+    <p>كن وكيلاً معتمداً واربح دخلًا إضافيًا من أي مكان. نمنحك الأدوات والدعم، وأنت فقط ابدأ.</p>
+  </section>
+
+  <section class="roles">
+    <div class="role-card">
+      <div class="role-icon mkt">📢</div>
+      <h3>وكيل تسويق</h3>
+      <ul>
+        <li>نمنحك حسابات تواصل جاهزة للترويج</li>
+        <li><span class="highlight">كل عميلين</span> يجلبان عبر ترويجك = <span class="highlight">5$</span></li>
+        <li>تُجمع مستحقاتك وتُحوَّل نهاية كل شهر</li>
+        <li>لا يشترط خبرة سابقة — ندرّبك وندعمك</li>
+      </ul>
+    </div>
+    <div class="role-card">
+      <div class="role-icon pay">💳</div>
+      <h3>وكيل دفوعات</h3>
+      <ul>
+        <li>استقبل مدفوعات العملاء في حسابك البنكي المحلي</li>
+        <li><span class="highlight">كل 3 دفوعات</span> عبر حسابك = <span class="highlight">10$</span></li>
+        <li>تُحوَّل مستحقاتك لنفس الحساب نهاية الشهر</li>
+        <li>متاح للسعودية، الكويت، الإمارات، قطر، البحرين وغيرها</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <div class="form-head">
+      <h2>قدّم طلب الانضمام</h2>
+      <p>املأ البيانات بدقة — سنتواصل معك عبر واتساب على رقم هاتفك بعد مراجعة طلبك.</p>
+    </div>
+
+    <!-- الفورم -->
+    <div id="form-wrapper">
+      <form id="apply-form" class="form-card" novalidate>
+        <div id="form-error" class="alert alert-error hidden"></div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>الاسم الكامل <span class="req">*</span></label>
+            <input type="text" name="name" placeholder="مثال: أحمد محمد" required />
+          </div>
+          <div class="form-group">
+            <label>رقم الواتساب <span class="req">*</span></label>
+            <input type="tel" name="phone" id="phone-input" placeholder="+966501234567" dir="ltr" required />
+            <span class="hint" id="phone-hint">أدخل الرقم بالصيغة الدولية مع رمز الدولة (مثال: +966501234567)</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label>البريد الإلكتروني (اختياري)</label>
+            <input type="email" name="email" placeholder="you@example.com" dir="ltr" />
+          </div>
+          <div class="form-group">
+            <label>الدولة <span class="req">*</span></label>
+            <select name="country" id="country" required>
+              <option value="">— اختر الدولة —</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>نوع الوكالة <span class="req">*</span></label>
+          <div class="role-selector">
+            <div class="role-option">
+              <input type="radio" name="role" id="role-mkt" value="marketing" />
+              <label for="role-mkt">
+                <strong>📢 وكيل تسويق</strong>
+                <span>كل عميلين = 5$</span>
+              </label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="role" id="role-pay" value="payments" />
+              <label for="role-pay">
+                <strong>💳 وكيل دفوعات</strong>
+                <span>كل 3 دفوعات = 10$</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- حقول وكيل الدفوعات -->
+        <div id="payments-fields" class="hidden">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>اسم البنك <span class="req">*</span></label>
+              <select name="bank" id="bank">
+                <option value="">— اختر البنك —</option>
+              </select>
+              <span class="hint">يجب أن يكون الحساب مسجلاً باسمك</span>
+            </div>
+            <div class="form-group">
+              <label>رقم الآيبان / الحساب (اختياري)</label>
+              <input type="text" name="iban" placeholder="SA00 0000 0000 0000 0000" dir="ltr" />
+            </div>
+          </div>
+          <div class="form-group hidden" id="bank-other-group">
+            <label>اكتب اسم البنك يدوياً <span class="req">*</span></label>
+            <input type="text" name="bank_other" id="bank_other" placeholder="مثال: بنك آخر غير مذكور" />
+            <span class="hint">سيتم استخدام هذا الاسم في بيانات طلبك</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>خبرتك السابقة <span class="req">*</span></label>
+          <select name="experience" required>
+            <option value="">— اختر مستوى الخبرة —</option>
+            <option value="none">لا أملك خبرة سابقة</option>
+            <option value="lt1">أقل من سنة</option>
+            <option value="1to3">من 1 إلى 3 سنوات</option>
+            <option value="gt3">أكثر من 3 سنوات</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>هل أنت راضٍ عن نظام المكافآت؟ <span class="req">*</span></label>
+          <select name="satisfaction" required>
+            <option value="">— اختر —</option>
+            <option value="yes">نعم، أنا راضٍ/راضية عن نظام المكافآت</option>
+            <option value="clarify">أحتاج إلى توضيح بعض النقاط أولاً</option>
+            <option value="no">لا، لدي تحفظات على النظام الحالي</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>ملاحظات إضافية (اختياري)</label>
+          <textarea name="notes" rows="3" placeholder="أي معلومات تود إضافتها..."></textarea>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="agree" required />
+          <label for="agree">أقرّ بصحة البيانات، وأوافق على التواصل معي عبر واتساب على الرقم المُدخل أعلاه.</label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">إرسال الطلب</button>
+      </form>
+    </div>
+
+    <!-- شاشة الحالة الثابتة -->
+    <div id="status-wrapper" class="hidden">
+      <div id="status-card" class="status-screen pending">
+        <div class="status-icon-big" id="status-icon">⏳</div>
+        <h2 id="status-title">طلبك قيد المراجعة</h2>
+        <div class="status-meta" id="status-meta" style="display:none;">
+          <span>📅 تاريخ التقديم: <strong id="status-date">—</strong></span>
+        </div>
+        <p id="status-message">استلمنا طلبك بنجاح. سنراجعه خلال 24-48 ساعة، وسنتواصل معك عبر واتساب على الرقم الذي أدخلته.</p>
+        <div class="status-actions" id="status-actions"></div>
+        <div class="status-footnote" id="status-footnote">
+          هل هذا طلب شخص آخر؟ <a onclick="resetApplication()">ابدأ طلباً جديداً</a>
+          <span class="pulse-dot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2025 fawakihAI — صُنع بـ <span class="heart">♥</span> للمبدعين العرب
+</footer>
+
+<div id="toast" class="toast hidden"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, push, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAo4IaLd5SfVYHAAp_noJD7ZXBbhdVx9-0",
+  authDomain: "fawakihyallalive.firebaseapp.com",
+  databaseURL: "https://fawakihyallalive-default-rtdb.firebaseio.com",
+  projectId: "fawakihyallalive",
+  storageBucket: "fawakihyallalive.firebasestorage.app",
+  messagingSenderId: "917478913649",
+  appId: "1:917478913649:android:fee5d42aca81c8a2e3cdd0"
+};
+
+// ⚠️ ضع رقم واتساب الإدارة هنا ليستخدمه زر التواصل في الشاشة
+const ADMIN_WHATSAPP = "+966500000000";
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const appsRef = ref(db, "applications");
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => r.querySelectorAll(s);
+
+const LS_KEY = "fawakih_pending_app";
+let currentUnsub = null;
+
+function toast(msg, type="success") {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.className = `toast ${type}`;
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.add("hidden"), 3200);
+}
+
+const COUNTRIES = [
+  { code: "SA", name: "السعودية" },
+  { code: "KW", name: "الكويت" },
+  { code: "AE", name: "الإمارات" },
+  { code: "QA", name: "قطر" },
+  { code: "BH", name: "البحرين" },
+  { code: "OM", name: "عمان" },
+  { code: "EG", name: "مصر" },
+  { code: "JO", name: "الأردن" },
+  { code: "IQ", name: "العراق" },
+  { code: "OTHER", name: "أخرى" }
+];
+
+const BANKS = {
+  SA: ["مصرف الراجحي", "البنك الأهلي السعودي (SNB)", "بنك الرياض", "البنك السعودي الفرنسي", "بنك البلاد", "مصرف الإنماء", "البنك السعودي الأول (SAB)", "بنك الجزيرة"],
+  KW: ["بنك الكويت الوطني (NBK)", "بيت التمويل الكويتي (KFH)", "بنك الخليج", "بنك برقان", "بنك بوبيان", "البنك الأهلي الكويتي"],
+  AE: ["بنك الإمارات دبي الوطني", "بنك أبوظبي الأول (FAB)", "بنك أبوظبي التجاري", "بنك المشرق", "بنك دبي الإسلامي"],
+  QA: ["بنك قطر الوطني (QNB)", "مصرف قطر الإسلامي (QIB)", "بنك الدوحة", "البنك التجاري القطري (CBQ)"],
+  BH: ["بنك البحرين الوطني (NBB)", "بنك البحرين والكويت (BBK)", "البنك الأهلي المتحد"],
+  OM: ["بنك مسقط", "البنك الوطني العماني", "بنك ظفار", "بنك صحار الدولي"],
+  EG: ["البنك الأهلي المصري", "بنك مصر", "بنك القاهرة الدولي (CIB)", "بنك QNB الأهلي"],
+  JO: ["البنك العربي", "بنك الإسكان", "بنك القاهرة عمان", "البنك الأهلي الأردني"],
+  IQ: ["مصرف الرافدين", "مصرف الرشيد", "المصرف العراقي للتجارة (TBI)"],
+  OTHER: []
+};
+
+/* ===== تعبئة الدول ===== */
+const countrySel = $("#country");
+COUNTRIES.forEach(c => {
+  const o = document.createElement("option");
+  o.value = c.code; o.textContent = c.name;
+  countrySel.appendChild(o);
+});
+
+/* ===== تعبئة البنوك + خيار "أخرى" ===== */
+countrySel.addEventListener("change", () => {
+  const bankSel = $("#bank");
+  bankSel.innerHTML = '<option value="">— اختر البنك —</option>';
+  const list = BANKS[countrySel.value] || [];
+  list.forEach(b => {
+    const o = document.createElement("option");
+    o.value = b; o.textContent = b;
+    bankSel.appendChild(o);
+  });
+  // إضافة "أخرى" دائماً
+  const otherOpt = document.createElement("option");
+  otherOpt.value = "__OTHER__";
+  otherOpt.textContent = "🏦 أخرى (اكتب يدوياً)";
+  bankSel.appendChild(otherOpt);
+
+  // إخفاء حقل الإدخال اليدوي عند تغيير الدولة
+  $("#bank-other-group").classList.add("hidden");
+  $("#bank_other").value = "";
+});
+
+/* ===== إظهار/إخفاء حقل البنك اليدوي ===== */
+$("#bank").addEventListener("change", () => {
+  const isOther = $("#bank").value === "__OTHER__";
+  $("#bank-other-group").classList.toggle("hidden", !isOther);
+  if (isOther) setTimeout(() => $("#bank_other").focus(), 50);
+});
+
+/* ===== تحقق فوري من صيغة رقم الواتساب ===== */
+const phoneInput = $("#phone-input");
+const phoneHint = $("#phone-hint");
+const PHONE_RE = /^\+?\d{8,15}$/;
+
+function validatePhone(showHint = false) {
+  const val = phoneInput.value.replace(/[\s-]/g, "");
+  if (!val) {
+    phoneInput.classList.remove("valid", "invalid");
+    phoneHint.classList.remove("ok", "err");
+    phoneHint.textContent = "أدخل الرقم بالصيغة الدولية مع رمز الدولة (مثال: +966501234567)";
+    return false;
+  }
+  const ok = PHONE_RE.test(val);
+  phoneInput.classList.toggle("valid", ok);
+  phoneInput.classList.toggle("invalid", !ok);
+  if (showHint || !ok) {
+    phoneHint.classList.toggle("ok", ok);
+    phoneHint.classList.toggle("err", !ok);
+    phoneHint.textContent = ok
+      ? "✓ الصيغة صحيحة"
+      : "✗ صيغة غير صحيحة — استخدم رمز الدولة مع + (8-15 رقم)";
+  } else {
+    phoneHint.classList.remove("ok", "err");
+    phoneHint.textContent = "أدخل الرقم بالصيغة الدولية مع رمز الدولة (مثال: +966501234567)";
+  }
+  return ok;
+}
+phoneInput.addEventListener("input", () => validatePhone(false));
+phoneInput.addEventListener("blur", () => validatePhone(true));
+
+/* ===== تبديل حقول الدور ===== */
+function updateRoleFields() {
+  const role = document.querySelector('input[name="role"]:checked')?.value;
+  $("#payments-fields").classList.toggle("hidden", role !== "payments");
+}
+$$('input[name="role"]').forEach(r => r.addEventListener("change", updateRoleFields));
+
+/* ================================================================
+   دوال شاشة الحالة الثابتة
+   ================================================================ */
+function showStatusScreen(appData) {
+  const wrapper = $("#status-wrapper");
+  const card = $("#status-card");
+  const icon = $("#status-icon");
+  const title = $("#status-title");
+  const message = $("#status-message");
+  const meta = $("#status-meta");
+  const metaDate = $("#status-date");
+  const actions = $("#status-actions");
+  const footnote = $("#status-footnote");
+
+  const status = appData.status || "pending";
+  const cleanPhone = (appData.phone || "").replace(/[^\d+]/g, "").replace(/^\+/, "");
+  const userWaLink = cleanPhone ? `https://wa.me/${cleanPhone}` : "#";
+  const adminWaLink = ADMIN_WHATSAPP
+    ? `https://wa.me/${ADMIN_WHATSAPP.replace(/[^\d+]/g, "").replace(/^\+/, "")}?text=${encodeURIComponent("مرحباً، أنا " + (appData.name || "أحد المتقدمين") + " وأود الاستفسار عن طلبي في fawakihAI.")}`
+    : "#";
+
+  // إعادة تعيين الفئات
+  card.className = "status-screen " + status;
+
+  // التاريخ
+  if (appData.createdAt) {
+    meta.style.display = "inline-flex";
+    metaDate.textContent = new Date(appData.createdAt).toLocaleString("ar-EG", {
+      dateStyle: "medium", timeStyle: "short"
+    });
+  } else {
+    meta.style.display = "none";
+  }
+
+  if (status === "pending") {
+    icon.textContent = "⏳";
+    title.textContent = "طلبك قيد المراجعة";
+    message.innerHTML = `استلمنا طلبك بنجاح ✅<br>سيراجع فريق <strong>fawakihAI</strong> طلبك خلال 24-48 ساعة، وسنتواصل معك عبر واتساب على الرقم الذي أدخلته ليتم قبولك أو التواصل معك.`;
+    actions.innerHTML = `
+      <a href="${adminWaLink}" target="_blank" rel="noopener" class="btn btn-wa">📱 تواصل معنا على واتساب</a>
+    `;
+    footnote.innerHTML = `هل هذا طلب شخص آخر؟ <a onclick="resetApplication()">ابدأ طلباً جديداً</a> <span class="pulse-dot"></span>`;
+  }
+
+  else if (status === "approved") {
+    icon.textContent = "✓";
+    title.textContent = "🎉 تم قبولك!";
+    message.innerHTML = `أهلاً بك في فريق <strong>fawakihAI</strong> يا ${appData.name || ""}!<br>تمت الموافقة على طلبك، وسنتواصل معك عبر واتساب قريباً لبدء العمل واستلام التفاصيل.`;
+    actions.innerHTML = `
+      <a href="${adminWaLink}" target="_blank" rel="noopener" class="btn btn-wa">📱 تواصل مع الفريق</a>
+    `;
+    footnote.innerHTML = `يمكنك إغلاق هذه الصفحة بأمان — حالة طلبك محفوظة.`;
+  }
+
+  else if (status === "rejected") {
+    icon.textContent = "✕";
+    title.textContent = "لم يتم قبول الطلب حالياً";
+    message.innerHTML = `عذراً يا ${appData.name || ""}، لم نتمكن من قبول طلبك في الوقت الحالي.<br>يمكنك التواصل معنا للاستفسار، أو تقديم طلب جديد ببيانات محدثة.`;
+    actions.innerHTML = `
+      <a href="${adminWaLink}" target="_blank" rel="noopener" class="btn btn-wa">📱 تواصل للاستفسار</a>
+      <button class="btn btn-ghost" onclick="resetApplication()">🔄 تقديم طلب جديد</button>
+    `;
+    footnote.innerHTML = `سيتم الاحتفاظ بحالة الرفض حتى تقرر المتابعة.`;
+  }
+
+  // إظهار الشاشة وإخفاء الفورم
+  $("#form-wrapper").classList.add("hidden");
+  wrapper.classList.remove("hidden");
+
+  window.scrollTo({ top: wrapper.offsetTop - 100, behavior: "smooth" });
+}
+
+/* ================================================================
+   تتبع الطلب لحظياً عبر Firebase
+   ================================================================ */
+function trackApplication(appId) {
+  if (currentUnsub) { try { currentUnsub(); } catch(e){} }
+  const appRef = ref(db, `applications/${appId}`);
+  currentUnsub = onValue(appRef, (snap) => {
+    const data = snap.val();
+    if (!data) {
+      // حُذف الطلب من قاعدة البيانات
+      localStorage.removeItem(LS_KEY);
+      $("#status-wrapper").classList.add("hidden");
+      $("#form-wrapper").classList.remove("hidden");
+      return;
+    }
+    showStatusScreen(data);
+  });
+}
+
+/* ================================================================
+   استعادة الحالة عند تحميل الصفحة (الثبات)
+   ================================================================ */
+function restorePersistentState() {
+  const stored = localStorage.getItem(LS_KEY);
+  if (!stored) return false;
+  try {
+    const info = JSON.parse(stored);
+    if (!info || !info.id) throw new Error("invalid");
+    $("#form-wrapper").classList.add("hidden");
+    $("#status-wrapper").classList.remove("hidden");
+    trackApplication(info.id);
+    return true;
+  } catch (e) {
+    localStorage.removeItem(LS_KEY);
+    return false;
+  }
+}
+
+/* ================================================================
+   إعادة تعيين التقديم (لبدء طلب جديد)
+   ================================================================ */
+window.resetApplication = function() {
+  if (currentUnsub) { try { currentUnsub(); } catch(e){} currentUnsub = null; }
+  localStorage.removeItem(LS_KEY);
+  $("#status-wrapper").classList.add("hidden");
+  $("#form-wrapper").classList.remove("hidden");
+  const form = $("#apply-form");
+  form.reset();
+  phoneInput.classList.remove("valid", "invalid");
+  phoneHint.classList.remove("ok", "err");
+  phoneHint.textContent = "أدخل الرقم بالصيغة الدولية مع رمز الدولة (مثال: +966501234567)";
+  $("#payments-fields").classList.add("hidden");
+  $("#bank-other-group").classList.add("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+
+/* ================================================================
+   إرسال الطلب
+   ================================================================ */
+$("#apply-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const errBox = $("#form-error");
+  errBox.classList.add("hidden");
+
+  const fd = new FormData(form);
+  const data = {
+    name: (fd.get("name") || "").toString().trim(),
+    phone: (fd.get("phone") || "").toString().trim(),
+    email: (fd.get("email") || "").toString().trim(),
+    country: fd.get("country") || "",
+    role: fd.get("role") || "",
+    experience: fd.get("experience") || "",
+    satisfaction: fd.get("satisfaction") || "",
+    notes: (fd.get("notes") || "").toString().trim(),
+    status: "pending",
+    createdAt: Date.now()
+  };
+
+  const errors = [];
+  if (data.name.length < 3) errors.push("الاسم قصير جدًا.");
+  if (!PHONE_RE.test(data.phone.replace(/[\s-]/g, ""))) errors.push("رقم الهاتف غير صحيح (استخدم صيغة دولية).");
+  if (!data.country) errors.push("اختر الدولة.");
+  if (!data.role) errors.push("اختر نوع الوكالة.");
+  if (!data.experience) errors.push("اختر مستوى خبرتك.");
+  if (!data.satisfaction) errors.push("أجب عن سؤال الرضا.");
+  if (!$("#agree").checked) errors.push("يجب الموافقة على الشروط.");
+
+  if (data.role === "payments") {
+    const bankRaw = fd.get("bank") || "";
+    let bankFinal = bankRaw;
+    if (bankRaw === "__OTHER__") {
+      bankFinal = (fd.get("bank_other") || "").toString().trim();
+      if (!bankFinal) errors.push("اكتب اسم البنك يدوياً.");
+    } else if (!bankRaw) {
+      errors.push("اختر البنك.");
+    }
+    data.bank = bankFinal;
+    data.iban = (fd.get("iban") || "").toString().trim();
+  }
+
+  if (errors.length) {
+    errBox.innerHTML = errors.map(x => `⚠ ${x}`).join("<br>");
+    errBox.classList.remove("hidden");
+    errBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const btn = $("#submit-btn");
+  btn.disabled = true;
+  btn.textContent = "جارٍ الإرسال...";
+
+  try {
+    const newRef = push(appsRef);
+    await set(newRef, data);
+
+    // حفظ في localStorage لجعل الشاشة ثابتة
+    localStorage.setItem(LS_KEY, JSON.stringify({
+      id: newRef.key,
+      phone: data.phone,
+      createdAt: data.createdAt
+    }));
+
+    // بدء التتبع اللحظي
+    trackApplication(newRef.key);
+
+    form.reset();
+    phoneInput.classList.remove("valid", "invalid");
+    phoneHint.classList.remove("ok", "err");
+    phoneHint.textContent = "أدخل الرقم بالصيغة الدولية مع رمز الدولة (مثال: +966501234567)";
+    $("#payments-fields").classList.add("hidden");
+    $("#bank-other-group").classList.add("hidden");
+
+  } catch (err) {
+    console.error(err);
+    errBox.innerHTML = "❌ حدث خطأ أثناء الإرسال. تحقق من الاتصال وحاول مجددًا.";
+    errBox.classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "إرسال الطلب";
+  }
+});
+
+/* ================================================================
+   بدء التشغيل
+   ================================================================ */
+restorePersistentState();
+</script>
+</body>
+</html>
